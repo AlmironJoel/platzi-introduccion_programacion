@@ -14,7 +14,9 @@ function iniciarJuego() {
         botonAgua.addEventListener('click', ataqueAgua)
         let botonTierra = document.getElementById('boton-tierra')
         botonTierra.addEventListener('click', ataqueTierra)
-    
+
+        let spanReset=document.getElementById("boton-reiniciar")
+        spanReset.addEventListener("click",resetearJuego)
 }
 
 
@@ -109,6 +111,13 @@ function crearMensajeFinal(mensajesFinal){
     parrafo.innerHTML=mensajesFinal
     let contenorMensaje=document.getElementById('mensajes')
     contenorMensaje.appendChild(parrafo)
+
+    let botonFuego = document.getElementById('boton-fuego')
+        botonFuego.disabled=true;
+        let botonAgua = document.getElementById('boton-agua')
+        botonAgua.disabled=true;
+        let botonTierra = document.getElementById('boton-tierra')
+        botonTierra.disabled=true;
 }
 
 //Combate
@@ -151,6 +160,9 @@ function revisarVidas() {
     }
 }
 
+function resetearJuego(){
+    return location.reload();
+}
 
 
 window.addEventListener('load',iniciarJuego)
