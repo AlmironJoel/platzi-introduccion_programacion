@@ -1,19 +1,21 @@
 //globales
 let ataqueJugador;
 let ataqueEnemigo;
+let vidaEnemigo = 3;
+let vidaJugador= 3;
 
 function iniciarJuego() {
     let botonMascotaJugador = document.getElementById('boton-mascota')
     botonMascotaJugador.addEventListener('click', seleccionarMascotaJugador)
-
-    let botonFuego = document.getElementById('boton-fuego')
-    botonFuego.addEventListener('click', ataqueFuego)
-    let botonAgua = document.getElementById('boton-agua')
-    botonAgua.addEventListener('click', ataqueAgua)
-    let botonTierra = document.getElementById('boton-tierra')
-    botonTierra.addEventListener('click', ataqueTierra)
+        
+        let botonFuego = document.getElementById('boton-fuego')
+        botonFuego.addEventListener('click', ataqueFuego)
+        let botonAgua = document.getElementById('boton-agua')
+        botonAgua.addEventListener('click', ataqueAgua)
+        let botonTierra = document.getElementById('boton-tierra')
+        botonTierra.addEventListener('click', ataqueTierra)
+    
 }
-
 
 
 
@@ -64,21 +66,22 @@ function seleccionarMascotaEnemigo(){
 
 //ATAQUES
 function ataqueFuego() {
-    alert('ataque fuego');
+   
     ataqueJugador='fuego';
     seleccionAtaqueEnemigo();
 }
 function ataqueTierra() {
-    alert('ataque tierra');
+
     ataqueJugador='tierra';
     seleccionAtaqueEnemigo();
 }
 function ataqueAgua() {
-    alert('ataque agua')
+   
     ataqueJugador='agua'
     seleccionAtaqueEnemigo();
     
 }
+
 function seleccionAtaqueEnemigo(){
     let ataqueAleatorio=aleatorio(1,3)
     if(ataqueAleatorio==1){
@@ -90,19 +93,64 @@ function seleccionAtaqueEnemigo(){
     }else{
         alert("Error en el ataque del enemigo")
     }
-    alert(ataqueEnemigo)
-    crearMensaje()
+
+    combate();
 }
 
-function crearMensaje() {
+//Mensajes
+function crearMensaje(resultado) {
     let parrafo = document.createElement('p')
-    parrafo.innerHTML='TU MASCOTA ATACO CON '+ataqueJugador+',EL ENEMIGO ATACO CON EL ATAQUE '+ataqueEnemigo+'. PENDIENTE'
+    parrafo.innerHTML='TU MASCOTA ATACO CON '+ataqueJugador+',EL ENEMIGO ATACO CON EL ATAQUE '+ataqueEnemigo+'. '+resultado
+    let contenorMensaje=document.getElementById('mensajes')
+    contenorMensaje.appendChild(parrafo)
+}
+function crearMensajeFinal(mensajesFinal){
+     let parrafo = document.createElement('p')
+    parrafo.innerHTML=mensajesFinal
     let contenorMensaje=document.getElementById('mensajes')
     contenorMensaje.appendChild(parrafo)
 }
 
+//Combate
+function combate() { 
+    let spanVidasJugador=document.getElementById("vidas-jugador")
+    spanVidasJugador.innerHTML=vidaJugador;
 
-//function combate(ataquePJ,ataqueEnemigo) { 
-//}
+    let spanVidasEnemigo=document.getElementById("vidas-enemigo")
+    
+
+    let resultado='';
+    if(ataqueJugador==ataqueEnemigo){
+        resultado='EMPATE!!!'
+    }else if(ataqueJugador=='agua'&&ataqueEnemigo=='fuego'){
+        resultado='Ganaste!!!'
+        vidaEnemigo--;
+        spanVidasEnemigo.innerHTML=vidaEnemigo;
+    }else if(ataqueJugador=='fuego'&&ataqueEnemigo=='tierra'){
+        resultado='Ganaste!!!';
+        vidaEnemigo--;
+        spanVidasEnemigo.innerHTML=vidaEnemigo;
+    }else if(ataqueJugador=='tierra'&ataqueEnemigo=='agua'){
+        resultado='Ganaste!!!'
+        vidaEnemigo--;
+        spanVidasEnemigo.innerHTML=vidaEnemigo;
+    } else{
+        resultado='PERDISTE!!!'
+        vidaJugador--;
+        spanVidasJugador.innerHTML=vidaJugador;
+    }
+    crearMensaje(resultado);
+    revisarVidas();
+}
+
+function revisarVidas() {
+    if(vidaJugador==0){
+        crearMensajeFinal('Perdiste, tu mascoco llego a 0!')
+    }else if (vidaEnemigo==0){
+        crearMensajeFinal('BIEN GANASTE!')
+    }
+}
+
+
 
 window.addEventListener('load',iniciarJuego)
