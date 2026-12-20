@@ -5,9 +5,15 @@ let vidaEnemigo = 3;
 let vidaJugador= 3;
 
 function iniciarJuego() {
+    let seccionSeleccionarAtaque=document.getElementById("seleccionar-ataque")
+    seccionSeleccionarAtaque.style.display = "none";
+
+    let seccionReinicio=document.getElementById('reiniciar');
+        seccionReinicio.style.display='none';
+
     let botonMascotaJugador = document.getElementById('boton-mascota')
     botonMascotaJugador.addEventListener('click', seleccionarMascotaJugador)
-        
+    
         let botonFuego = document.getElementById('boton-fuego')
         botonFuego.addEventListener('click', ataqueFuego)
         let botonAgua = document.getElementById('boton-agua')
@@ -27,6 +33,12 @@ function aleatorio(min, max) {
 }
 
 function seleccionarMascotaJugador(){
+let seccionSeleccionarAtaque=document.getElementById("seleccionar-ataque")
+    seccionSeleccionarAtaque.style.display = 'block';
+
+let seccionSeleccionarMascota=document.getElementById("seccion-mascota");
+    seccionSeleccionarMascota.style.display='none';
+    
         let hipodoge=document.getElementById("hipodoge")
         let ratigueya=document.getElementById("ratigueya")
         let capipepo=document.getElementById("capipepo")
