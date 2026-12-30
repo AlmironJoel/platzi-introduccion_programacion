@@ -34,7 +34,7 @@ function aleatorio(min, max) {
 
 function seleccionarMascotaJugador(){
 let seccionSeleccionarAtaque=document.getElementById("seleccionar-ataque")
-    seccionSeleccionarAtaque.style.display = 'block';
+    seccionSeleccionarAtaque.style.display = 'flex';
 
 let seccionSeleccionarMascota=document.getElementById("seccion-mascota");
     seccionSeleccionarMascota.style.display='none';
@@ -54,6 +54,7 @@ let seccionSeleccionarMascota=document.getElementById("seccion-mascota");
             mascotaJugador=capipepo.id
         }else{
             alert ("SELECCIONA UN MOKEPON PRIMERO")
+            resetearJuego()
         }  
         
         spanMascotaJugados.innerHTML=mascotaJugador;
@@ -113,23 +114,42 @@ function seleccionAtaqueEnemigo(){
 
 //Mensajes
 function crearMensaje(resultado) {
-    let parrafo = document.createElement('p')
-    parrafo.innerHTML='TU MASCOTA ATACO CON '+ataqueJugador+',EL ENEMIGO ATACO CON EL ATAQUE '+ataqueEnemigo+'. '+resultado
-    let contenorMensaje=document.getElementById('mensajes')
-    contenorMensaje.appendChild(parrafo)
-}
-function crearMensajeFinal(mensajesFinal){
-     let parrafo = document.createElement('p')
-    parrafo.innerHTML=mensajesFinal
-    let contenorMensaje=document.getElementById('mensajes')
-    contenorMensaje.appendChild(parrafo)
+    let divResultado = document.getElementById("resultado")
+    let divAtaqueJugador = document.getElementById("ataque-del-jugador")
+    let divAtaqueEnemigo= document.getElementById("ataque-del-enemigo")
 
+
+    let ataqueDelJugador=document.createElement("p")
+    let ataqueDelEnemigo=document.createElement("p")
+
+    divResultado.innerHTML=resultado;
+    ataqueDelJugador.innerHTML=ataqueJugador;
+    ataqueDelEnemigo.innerHTML=ataqueEnemigo;
+
+
+    divAtaqueJugador.appendChild(ataqueDelJugador)
+    divAtaqueEnemigo.appendChild(ataqueDelEnemigo)
+
+
+}
+
+function crearMensajeFinal(mensajesFinal){
+    let parrafo = document.createElement('p')
+    parrafo.innerHTML=mensajesFinal
+    
+    let contenorMensaje=document.getElementById('mensajes')
+    contenorMensaje.appendChild(parrafo)
+    
+    //desactiva botones
     let botonFuego = document.getElementById('boton-fuego')
         botonFuego.disabled=true;
         let botonAgua = document.getElementById('boton-agua')
         botonAgua.disabled=true;
         let botonTierra = document.getElementById('boton-tierra')
         botonTierra.disabled=true;
+    //re aparece el boton reinicio
+    let seccionReinicio=document.getElementById('reiniciar');
+        seccionReinicio.style.display='block';
 }
 
 //Combate
